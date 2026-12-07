@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <title>Method and sources: eMANDEVAL Future</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css?v=5.0.0" />
+  <style>
+    .doc { padding-top: 28px; padding-bottom: 48px; }
+    .doc h2 { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .doc p, .doc li { max-width: 75ch; }
+    .formula { font-family: ui-monospace, Consolas, monospace; background: var(--bg-soft); padding: 10px 14px; border-radius: var(--r); overflow-x: auto; font-size: .92rem; }
+    .refs li { margin-bottom: 8px; }
+    .toc { columns: 2; padding-left: 20px; }
+    .doc.narrow { max-width: 1040px; }
+    .doc table.data { font-size: .86rem; }
+    .doc table.data th, .doc table.data td { padding: 6px 7px; }
+    @media (max-width: 600px) { .toc { columns: 1; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#doc">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">
+        <span class="wordmark-name">eMANDEVAL Future</span>
+        <span class="wordmark-sub">Vaccine mandate decision aid</span>
+      </a>
+      <nav class="header-nav" aria-label="Page"><a href="./">Back to the tool</a></nav>
+    </div>
+  </header>
+
+  <main id="doc" class="wrap narrow doc" tabindex="-1">
+    <h1>Method, formulas and sources</h1>
+    <p>Version 5.0.0, 7 December 2026. This page sets out every calculation in the tool and the source of every default value.</p>
+    <ol class="toc">
+      <li><a href="#support">Predicted public support</a></li>
+      <li><a href="#coef">Model estimates</a></li>
+      <li><a href="#drivers">What drives support and trade-offs</a></li>
+      <li><a href="#benefits">Lives saved and their value</a></li>
+      <li><a href="#defaults">Default values and sources</a></li>
+      <li><a href="#costs">Costs and value for money</a></li>
+      <li><a href="#health">Hospital and intensive care admissions</a></li>
+      <li><a href="#limits">Limitations</a></li>
+      <li><a href="#assistant">Policy Assistant</a></li>
+      <li><a href="#versions">Version history</a></li>
+      <li><a href="#refs">References</a></li>
+    </ol>
+
+    <h2 id="support">1. Predicted public support</h2>
+    <p>Adults in Australia, France and Italy completed a discrete choice experiment in which they chose between vaccine mandate designs and no mandate. Each design was described by who it applies to, who can opt out, the vaccination level at which it is lifted, and the expected lives saved per 100,000 people. Respondents were asked to imagine either a mild or endemic situation or a severe outbreak.</p>
+    <p>A two-class latent class logit model was estimated for each country and outbreak situation. The tool predicts the probability that a person chooses a given design over no mandate, separately in each class, and then weights the two probabilities by the class shares:</p>
+    <p class="formula">V<sub>c</sub> = b<sub>ScopeAll,c</sub>&middot;ScopeAll + b<sub>MR,c</sub>&middot;ExemptMR + b<sub>MRP,c</sub>&middot;ExemptMRP + b<sub>70,c</sub>&middot;Cov70 + b<sub>90,c</sub>&middot;Cov90 + b<sub>Lives,c</sub>&middot;Lives<br>
+    P(support | c) = 1 / (1 + exp(ASC<sub>NoMandate,c</sub> &minus; V<sub>c</sub>))<br>
+    P(support) = &pi;<sub>1</sub>&middot;P(support | 1) + &pi;<sub>2</sub>&middot;P(support | 2)</p>
+    <p>Reference levels are high risk occupations, medical exemptions only and lifting at 50% vaccinated. Lives is entered as lives saved per 100,000. The constant for the left-hand option in the survey layout is set to zero, because the tool predicts support for a design, not for a position on the screen. Class membership covariates are not used: the shares are the estimated population shares for each country and outbreak situation.</p>
+    <p>The words used to describe support are a display convention: below 50% is shown as low, 50% to below 70% as moderate, and 70% or more as high.</p>
+
+    <h2 id="coef">2. Model estimates used in the tool</h2>
+    <p>These are the estimates coded in the tool. They are unchanged from version 4.4.</p>
+    <div class="table-scroll">
+      <table class="data">
+        <caption>Class shares and coefficients by country and outbreak situation</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col">Situation</th><th scope="col">Class</th><th scope="col">Share</th><th scope="col">ASC no mandate</th><th scope="col">All occupations</th><th scope="col">Medical or religious</th><th scope="col">Medical, religious or personal</th><th scope="col">Lift at 70%</th><th scope="col">Lift at 90%</th><th scope="col">Lives saved</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Australia</th><td>Mild or endemic</td><td>Supporters</td><td>74.7%</td><td>-1.010</td><td>-0.193</td><td>-0.179</td><td>-0.210</td><td>0.101</td><td>0.167</td><td>0.039</td></tr>
+<tr><th scope="row">Australia</th><td>Mild or endemic</td><td>Resisters</td><td>25.3%</td><td>2.948</td><td>-0.266</td><td>0.108</td><td>0.153</td><td>-0.095</td><td>-0.261</td><td>0.015</td></tr>
+<tr><th scope="row">Australia</th><td>Severe outbreak</td><td>Supporters</td><td>78.1%</td><td>-0.792</td><td>0.116</td><td>-0.152</td><td>-0.233</td><td>0.162</td><td>0.241</td><td>0.045</td></tr>
+<tr><th scope="row">Australia</th><td>Severe outbreak</td><td>Resisters</td><td>21.9%</td><td>2.725</td><td>-0.012</td><td>-0.094</td><td>0.053</td><td>0.104</td><td>0.055</td><td>0.010</td></tr>
+<tr><th scope="row">France</th><td>Mild or endemic</td><td>Supporters</td><td>72.4%</td><td>-0.627</td><td>-0.112</td><td>-0.161</td><td>-0.149</td><td>0.119</td><td>0.186</td><td>0.034</td></tr>
+<tr><th scope="row">France</th><td>Mild or endemic</td><td>Resisters</td><td>27.6%</td><td>2.779</td><td>-0.192</td><td>0.069</td><td>0.180</td><td>-0.024</td><td>-0.025</td><td>0.009</td></tr>
+<tr><th scope="row">France</th><td>Severe outbreak</td><td>Supporters</td><td>77.1%</td><td>-0.439</td><td>0.059</td><td>-0.124</td><td>-0.176</td><td>0.149</td><td>0.260</td><td>0.036</td></tr>
+<tr><th scope="row">France</th><td>Severe outbreak</td><td>Resisters</td><td>22.9%</td><td>2.565</td><td>-0.234</td><td>-0.115</td><td>-0.024</td><td>0.148</td><td>0.208</td><td>0.001</td></tr>
+<tr><th scope="row">Italy</th><td>Mild or endemic</td><td>Supporters</td><td>71.2%</td><td>-0.867</td><td>-0.177</td><td>-0.133</td><td>-0.229</td><td>0.132</td><td>0.172</td><td>0.028</td></tr>
+<tr><th scope="row">Italy</th><td>Mild or endemic</td><td>Resisters</td><td>28.8%</td><td>2.716</td><td>-0.256</td><td>-0.162</td><td>0.033</td><td>-0.135</td><td>-0.194</td><td>0.008</td></tr>
+<tr><th scope="row">Italy</th><td>Severe outbreak</td><td>Supporters</td><td>76.1%</td><td>-0.633</td><td>0.170</td><td>-0.120</td><td>-0.224</td><td>0.195</td><td>0.354</td><td>0.033</td></tr>
+<tr><th scope="row">Italy</th><td>Severe outbreak</td><td>Resisters</td><td>23.9%</td><td>2.749</td><td>-0.089</td><td>-0.169</td><td>0.107</td><td>-0.074</td><td>-0.029</td><td>0.003</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="drivers">3. What drives support, trade-offs and rankings</h2>
+    <p><strong>Feature changes.</strong> For each feature of the current design, the tool switches to every other level, keeps everything else fixed, and reports the new support and the change in percentage points.</p>
+    <p><strong>Trade-off in lives saved.</strong> For each switched design, the tool finds the lives saved per 100,000 at which its predicted support equals the support of the current design. Support increases with lives saved in every class, so the value is unique; it is found by bisection. The difference from the current lives saved is the lives saved equivalent of the change. Values outside 10 to 40 are flagged as outside the survey range.</p>
+    <p><strong>Most supported designs.</strong> The tool computes support for all 18 combinations of scope (2 levels), exemptions (3) and lifting threshold (3) for the chosen country, outbreak situation and lives saved, and ranks them.</p>
+    <p><strong>Same design in each country.</strong> The current design is evaluated with each of the six country and outbreak models.</p>
+
+    <h2 id="benefits">4. Lives saved and their value</h2>
+    <p class="formula">Lives saved = (lives per 100,000 / 100,000) &times; people covered<br>
+    Value per death averted = VSL (statistical life method)<br>
+    Value per death averted = life years gained per death &times; value of a life year (life years method)<br>
+    Value of lives saved = lives saved &times; value per death averted</p>
+    <p>Lives saved per 100,000 is an assumption the user sets. It refers to the period the mandate is in place. The tool does not model how a design changes vaccination or deaths.</p>
+    <p>The default life years gained per death averted is 16, the average years of life lost per COVID-19 death across 81 countries reported by Pifarr&eacute; i Arolas et al. (2021). Their estimate uses remaining life expectancy at the age of death and is not adjusted for quality of life or discounted.</p>
+
+    <h2 id="defaults">5. Default values and sources</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <caption>Default values. Price years differ between countries.</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col">Value of a statistical life</th><th scope="col">Value of a life year</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Australia</th><td>AUD 5.9 million (2025 dollars)</td><td>AUD 253,000 (2025 dollars)</td><td>Office of Impact Analysis (2026)</td></tr>
+          <tr><th scope="row">France</th><td>EUR 3.43 million (2018 euros)</td><td>EUR 131,000 (2018 euros)</td><td>Quinet (2013), values in 2018 euros from France Strat&eacute;gie (2022)</td></tr>
+          <tr><th scope="row">Italy</th><td>EUR 3.6 million (2016 euros)</td><td>EUR 70,000 (2015 to 2016 euros)</td><td>No official Italian values. VSL: EU28 value in van Essen et al. (2019), based on OECD (2012). Value of a life year: average used by CE Delft (2020).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All defaults can be changed in the tool under <em>Population and valuation</em>. If you compare countries in a common price year, update the values first.</p>
+
+    <h2 id="costs">6. Costs and value for money</h2>
+    <p class="formula">Total cost = digital systems + public information + enforcement + monitoring and compensation + administration + other<br>
+    Net benefit = value of lives saved &minus; total cost<br>
+    Benefit to cost ratio = value of lives saved / total cost</p>
+    <p>Costs are entered by the user as totals for the period the mandate is in place, in the country's currency. The tool has no default costs: we found no published estimates of these cost items for these mandate designs in Australia, France or Italy. Earlier versions offered typical costs that had no stated source; they were removed in version 5.0.0. No discounting is applied.</p>
+    <p>The sensitivity chart recalculates the ratio with each input 20% lower and 20% higher, one at a time. The ratio is also reported at 10 and 40 lives saved per 100,000, the ends of the survey range.</p>
+
+    <h2 id="health">7. Hospital and intensive care admissions</h2>
+    <p>Salje et al. (2020) estimated that 2.9% of people infected in France in early 2020 were hospitalised, 0.5% died, and 19.0% of hospitalised patients entered intensive care. This gives 2.9 / 0.5 = 5.8 hospital admissions and 5.8 &times; 0.190 = 1.1 intensive care admissions per death. The tool multiplies lives saved by these ratios. They describe the first wave, before vaccination and later variants, so they are a rough guide only. They are not added to the money value, to avoid double counting.</p>
+
+    <h2 id="limits">8. Limitations</h2>
+    <ul>
+      <li>Support is stated in a survey. It is not a forecast of vaccination, compliance, protest or votes.</li>
+      <li>The tool shows point estimates. Confidence intervals are not shown.</li>
+      <li>Lives saved is not linked to the mandate design; the user sets it.</li>
+      <li>Values of lives saved come from general guidance values, not values specific to vaccine mandates.</li>
+      <li>The tool does not assess legal, ethical, equity or political questions.</li>
+    </ul>
+
+    <h2 id="assistant">9. Policy Assistant</h2>
+    <p>The Policy Assistant is optional. When used, it sends the question and the current tool values to a Cloudflare Worker, which calls the Google Gemini API and returns the reply. The Worker holds the API key and does not store questions or answers. The model is not fine-tuned; it receives fixed guidance about the study and the live tool values with each question. Its answers are AI-generated and must be checked. Text added from the assistant to the brief is labelled as AI-generated.</p>
+
+    <h2 id="versions">10. Version history</h2>
+    <p><strong>5.0.0 (7 December 2026).</strong> New layout with live results and collapsible sections. New outputs: what drives support, trade-offs in lives saved, ranking of all 18 designs, support across lives saved, the same design in each country. Comparison of up to four options with differences, share links for all saved options, save and load options as a file, Word and PDF briefs written by the tool. Corrected the life years valuation (now life years per death times the value of a life year). Removed the time period input, which changed costs but not benefits. Replaced unsourced valuation defaults with sourced ones, replaced hospital and intensive care ratios with sourced ones, removed working days and typical costs, which had no source. Lives saved limited to the survey range unless extrapolation is switched on. Fonts and the chart library are served with the tool. Removed the buttons that sent report prompts to outside AI services.</p>
+    <p><strong>4.4.</strong> Two-class latent class support model and the Policy Assistant.</p>
+
+    <h2 id="refs">References</h2>
+    <ol class="refs">
+      <li>CE Delft (2020). <em>Health costs of air pollution in European cities and the linkage with transport</em>. Delft: CE Delft, for the European Public Health Alliance. <a href="https://epha.org/wp-content/uploads/2020/10/final-health-costs-of-air-pollution-in-european-cities-and-the-linkage-with-transport.pdf">Link</a></li>
+      <li>France Strat&eacute;gie (2022). <em>&Eacute;valuation socio-&eacute;conomique des effets sant&eacute; des projets d'investissement public</em>, synth&egrave;se du rapport, mars 2022. Paris: France Strat&eacute;gie. <a href="https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2022-synthese-rapport_sante-mars_2.pdf">Link</a></li>
+      <li>OECD (2012). <em>Mortality Risk Valuation in Environment, Health and Transport Policies</em>. Paris: OECD Publishing.</li>
+      <li>Office of Impact Analysis (2026). <em>Value of statistical life</em>. Guidance note, January 2026. Canberra: Department of the Prime Minister and Cabinet. <a href="https://oia.pmc.gov.au/resources/guidance-assessing-impacts/value-statistical-life">Link</a></li>
+      <li>Pifarr&eacute; i Arolas, H., Acosta, E., L&oacute;pez-Casasnovas, G., Lo, A., Nicodemo, C., Riffe, T. and Myrskyl&auml;, M. (2021). Years of life lost to COVID-19 in 81 countries. <em>Scientific Reports</em>, 11, 3504. <a href="https://doi.org/10.1038/s41598-021-83040-3">doi:10.1038/s41598-021-83040-3</a></li>
+      <li>Quinet, E. (2013). <em>L'&eacute;valuation socio-&eacute;conomique des investissements publics</em>. Paris: Commissariat g&eacute;n&eacute;ral &agrave; la strat&eacute;gie et &agrave; la prospective.</li>
+      <li>Salje, H., Tran Kiem, C., Lefrancq, N., Courtejoie, N., Bosetti, P., Paireau, J., et al. (2020). Estimating the burden of SARS-CoV-2 in France. <em>Science</em>, 369(6500), 208-211. <a href="https://doi.org/10.1126/science.abc3517">doi:10.1126/science.abc3517</a></li>
+      <li>van Essen, H., van Wijngaarden, L., Schroten, A., Sutter, D., Bieler, C., et al. (2019). <em>Handbook on the external costs of transport, version 2019</em>. Brussels: European Commission, Directorate-General for Mobility and Transport. <a href="https://cedelft.eu/publications/handbook-on-the-external-costs-of-transport-version-2019/">Link</a></li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>eMANDEVAL Future, version 5.0.0. Contact: <a href="mailto:mesfin.genie@newcastle.edu.au">mesfin.genie@newcastle.edu.au</a></p>
+      <p>&copy; 2026 Mesfin Genie</p>
+    </div>
+  </footer>
+</body>
+</html>

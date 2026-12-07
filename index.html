@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <title>eMANDEVAL Future: vaccine mandate decision aid</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Estimate public support, lives saved and value for money for vaccine mandate designs in Australia, France and Italy, based on a discrete choice experiment." />
+  <meta name="theme-color" content="#1F3A5F" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css?v=5.0.0" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">
+        <span class="wordmark-name">eMANDEVAL Future</span>
+        <span class="wordmark-sub">Vaccine mandate decision aid</span>
+      </a>
+      <nav class="header-nav" aria-label="Page">
+        <a href="#compare">Compare</a>
+        <a href="#method">How it works</a>
+        <a href="#about">About</a>
+        <details class="display-menu">
+          <summary>Display</summary>
+          <div class="display-panel" role="group" aria-label="Display settings">
+            <p class="display-row">
+              <span id="lbl-textsize">Text size</span>
+              <span class="display-btns" role="group" aria-labelledby="lbl-textsize">
+                <button type="button" class="btn btn-small" id="text-dec" aria-label="Smaller text">A&minus;</button>
+                <button type="button" class="btn btn-small" id="text-inc" aria-label="Larger text">A+</button>
+              </span>
+            </p>
+            <label class="check"><input type="checkbox" id="contrast-toggle" /> High contrast</label>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <span id="top"></span>
+
+    <div class="wrap intro">
+      <h1>How would people respond to a vaccine mandate, and is it worth the cost?</h1>
+      <p class="intro-text">Choose a country and a mandate design. The tool estimates the share of people who would support it, using a survey of adults in Australia, France and Italy, and compares the value of lives saved with the costs you enter.</p>
+      <div class="howto" id="howto">
+        <ol>
+          <li><strong>Design</strong> a mandate in step 1.</li>
+          <li><strong>Read</strong> the results. They update as you change anything.</li>
+          <li><strong>Save</strong> options to compare them and export a brief.</li>
+        </ol>
+        <button type="button" class="link-btn" id="howto-close">Hide</button>
+      </div>
+    </div>
+
+    <div class="wrap workspace">
+
+      <!-- 1. Design -->
+      <section class="design" id="design" aria-labelledby="design-h">
+        <div class="section-title">
+          <h2 id="design-h"><span class="step">1</span> Design the mandate</h2>
+          <button type="button" class="link-btn" id="reset-all">Reset</button>
+        </div>
+
+        <div class="field">
+          <label for="preset">Start from an example</label>
+          <select id="preset">
+            <option value="">Choose an example</option>
+            <option value="balanced">Balanced: high risk workers, medical or religious exemptions, lift at 70%</option>
+            <option value="strict">Strict, severe outbreak: everyone, medical exemptions only, lift at 90%</option>
+            <option value="lenient">Lenient, mild outbreak: high risk workers, broad exemptions, lift at 50%</option>
+          </select>
+        </div>
+
+        <fieldset class="seg-field">
+          <legend>Country</legend>
+          <div class="seg" id="country">
+            <label><input type="radio" name="country" value="AU" checked /><span>Australia</span></label>
+            <label><input type="radio" name="country" value="FR" /><span>France</span></label>
+            <label><input type="radio" name="country" value="IT" /><span>Italy</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-field">
+          <legend>Outbreak situation <button type="button" class="info" data-info="info-outbreak" aria-expanded="false" aria-controls="info-outbreak"><span class="vis-hidden">About outbreak situation</span></button></legend>
+          <p class="info-text" id="info-outbreak" hidden>The situation survey respondents were asked to imagine. The model was estimated separately for each situation.</p>
+          <div class="seg" id="outbreak">
+            <label><input type="radio" name="outbreak" value="mild" checked /><span>Mild or endemic</span></label>
+            <label><input type="radio" name="outbreak" value="severe" /><span>Severe outbreak</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-field">
+          <legend>Who it applies to <button type="button" class="info" data-info="info-scope" aria-expanded="false" aria-controls="info-scope"><span class="vis-hidden">About who it applies to</span></button></legend>
+          <p class="info-text" id="info-scope" hidden>High risk occupations include healthcare and emergency workers. The broad option covers all workplaces and public spaces.</p>
+          <div class="seg" id="scope">
+            <label><input type="radio" name="scope" value="highrisk" checked /><span>High risk occupations</span></label>
+            <label><input type="radio" name="scope" value="all" /><span>All occupations and public spaces</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-field">
+          <legend>Who can opt out</legend>
+          <div class="seg seg-stack" id="exemptions">
+            <label><input type="radio" name="exemptions" value="medical" checked /><span>Medical reasons only</span></label>
+            <label><input type="radio" name="exemptions" value="medrel" /><span>Medical or religious reasons</span></label>
+            <label><input type="radio" name="exemptions" value="medrelpers" /><span>Medical, religious or personal belief</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="seg-field">
+          <legend>Lift the mandate when this share is vaccinated</legend>
+          <div class="seg" id="coverage">
+            <label><input type="radio" name="coverage" value="0.5" checked /><span>50%</span></label>
+            <label><input type="radio" name="coverage" value="0.7" /><span>70%</span></label>
+            <label><input type="radio" name="coverage" value="0.9" /><span>90%</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="lives">Lives saved for every 100,000 people</label>
+          <div class="slider-row">
+            <input type="range" id="lives" min="10" max="40" step="1" value="25" aria-describedby="lives-help" />
+            <output id="lives-out" for="lives">25</output>
+          </div>
+          <p class="help" id="lives-help">The survey tested 10 to 40. <span id="lives-range-note"></span></p>
+        </div>
+
+        <details class="fold" id="fold-value">
+          <summary>Population and valuation</summary>
+          <div class="fold-body">
+            <div class="field">
+              <label for="population">People covered</label>
+              <input type="number" id="population" min="0" step="10000" value="1000000" inputmode="numeric" />
+            </div>
+            <fieldset class="seg-field">
+              <legend>Value each death averted using</legend>
+              <div class="seg" id="metric">
+                <label><input type="radio" name="metric" value="vsl" checked /><span>Value of a statistical life</span></label>
+                <label><input type="radio" name="metric" value="vsly" /><span>Life years gained</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="value"><span id="value-label">Value of a statistical life</span> <span class="unit" id="value-unit">AUD</span></label>
+              <input type="number" id="value" min="0" step="1000" value="5900000" inputmode="numeric" />
+              <p class="help" id="value-source"></p>
+              <button type="button" class="link-btn" id="value-default">Use the default for this country</button>
+            </div>
+            <div class="field" id="ly-field" hidden>
+              <label for="ly">Life years gained for each death averted</label>
+              <input type="number" id="ly" min="0" max="80" step="0.5" value="16" inputmode="decimal" />
+              <p class="help">Default 16 years: the average years of life lost per COVID-19 death across 81 countries (Pifarré i Arolas et al., 2021).</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="fold" id="fold-costs">
+          <summary>Implementation costs <span class="muted">(optional)</span></summary>
+          <div class="fold-body">
+            <p class="help">Enter the total cost of this design over the period the mandate is in place, in <span class="cur">AUD</span>. There are no default costs, because we found no published cost estimates for these designs in these countries.</p>
+            <div class="cost-grid">
+              <div class="field"><label for="c-it">Digital systems</label><input type="number" id="c-it" min="0" step="10000" value="0" inputmode="numeric" /></div>
+              <div class="field"><label for="c-comms">Public information</label><input type="number" id="c-comms" min="0" step="10000" value="0" inputmode="numeric" /></div>
+              <div class="field"><label for="c-enf">Enforcement</label><input type="number" id="c-enf" min="0" step="10000" value="0" inputmode="numeric" /></div>
+              <div class="field"><label for="c-comp">Monitoring and compensation</label><input type="number" id="c-comp" min="0" step="10000" value="0" inputmode="numeric" /></div>
+              <div class="field"><label for="c-admin">Administration</label><input type="number" id="c-admin" min="0" step="10000" value="0" inputmode="numeric" /></div>
+              <div class="field"><label for="c-other">Other</label><input type="number" id="c-other" min="0" step="10000" value="0" inputmode="numeric" /></div>
+            </div>
+            <p class="cost-total">Total: <strong id="cost-total">not entered</strong></p>
+          </div>
+        </details>
+
+        <details class="fold" id="fold-adv">
+          <summary>Advanced</summary>
+          <div class="fold-body">
+            <label class="check"><input type="checkbox" id="allow-extrap" /> Allow lives saved outside the survey range (0 to 100)</label>
+            <p class="help">Values outside 10 to 40 extrapolate the choice model and are flagged in every output.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. Results -->
+      <section class="results" id="results" aria-labelledby="results-h">
+        <div class="section-title">
+          <h2 id="results-h"><span class="step">2</span> Results</h2>
+          <span class="context" id="context-line">Australia, mild or endemic</span>
+        </div>
+
+        <div class="headline" id="headline">
+          <p class="headline-label">Predicted public support</p>
+          <p class="headline-value"><span id="support-num">0</span><span class="pct">%</span></p>
+          <div class="bar" aria-hidden="true"><span class="bar-fill" id="support-bar"></span><span class="bar-mark" style="left:50%"></span></div>
+          <p class="headline-text" id="support-text"></p>
+        </div>
+
+        <p class="warning" id="extrap" role="status" hidden></p>
+
+        <dl class="figures" id="figures">
+          <div><dt>Lives saved</dt><dd id="f-lives">0</dd></div>
+          <div><dt>Value of lives saved</dt><dd id="f-benefit">0</dd></div>
+          <div><dt>Total cost</dt><dd id="f-cost">Not entered</dd></div>
+          <div><dt>Net benefit</dt><dd id="f-net">Needs costs</dd></div>
+          <div><dt>Benefit to cost ratio</dt><dd id="f-bcr">Needs costs</dd></div>
+        </dl>
+
+        <div class="summary">
+          <h3>What this means</h3>
+          <p id="summary-text"></p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="save-option">Save this option</button>
+          <button type="button" class="btn" id="copy-summary">Copy summary</button>
+          <button type="button" class="btn" id="copy-link">Copy link to this option</button>
+        </div>
+
+        <section class="block" aria-labelledby="drivers-h">
+          <h3 id="drivers-h">What drives support</h3>
+          <p class="block-intro">Change in support, in percentage points, if one feature of your design is switched and everything else stays the same.</p>
+          <figure class="chart" data-chart="drivers">
+            <div class="chart-box tall"><canvas id="chart-drivers" role="img" aria-label="Change in support for each alternative design feature"></canvas></div>
+            <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+              <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+              <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+              <div class="table-scroll"><table class="data" id="tbl-drivers"><caption>Change in predicted support when one feature changes</caption><thead><tr><th scope="col">Change</th><th scope="col">Support (%)</th><th scope="col">Change (points)</th><th scope="col">Lives per 100,000 needed to keep support unchanged</th></tr></thead><tbody></tbody></table></div>
+            </div></details>
+          </figure>
+          <h4>Trade-off in lives saved</h4>
+          <p class="block-intro">How many lives saved per 100,000 the switched design would need to keep support at its current level. This is the lives saved equivalent of each change, from the same model.</p>
+          <div class="table-scroll"><table class="data" id="tbl-tradeoff"><caption class="vis-hidden">Lives saved needed to offset each change</caption><thead><tr><th scope="col">If you switch to</th><th scope="col">Lives per 100,000 needed</th><th scope="col">Difference from now</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+        <details class="fold block" id="fold-rank">
+          <summary>Most supported designs</summary>
+          <div class="fold-body">
+            <p class="block-intro">All 18 designs for <span class="ctx-inline"></span>, at <span class="lives-inline"></span> lives saved per 100,000, ranked by predicted support. Your design is marked.</p>
+            <div class="table-scroll"><table class="data" id="tbl-rank"><caption class="vis-hidden">Designs ranked by predicted support</caption><thead><tr><th scope="col">Rank</th><th scope="col">Who it applies to</th><th scope="col">Who can opt out</th><th scope="col">Lift at</th><th scope="col">Support (%)</th><th scope="col"><span class="vis-hidden">Action</span></th></tr></thead><tbody></tbody></table></div>
+            <button type="button" class="link-btn" id="rank-more" aria-expanded="false">Show all 18</button>
+          </div>
+        </details>
+
+        <details class="fold block" id="fold-curve">
+          <summary>Support at different lives saved</summary>
+          <div class="fold-body">
+            <figure class="chart" data-chart="curve">
+              <div class="chart-box"><canvas id="chart-curve" role="img" aria-label="Predicted support across lives saved"></canvas></div>
+              <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+                <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+                <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+                <div class="table-scroll"><table class="data" id="tbl-curve"><caption>Predicted support by lives saved per 100,000</caption><thead><tr><th scope="col">Lives per 100,000</th><th scope="col">Support (%)</th></tr></thead><tbody></tbody></table></div>
+              </div></details>
+            </figure>
+          </div>
+        </details>
+
+        <details class="fold block" id="fold-country">
+          <summary>Same design in each country</summary>
+          <div class="fold-body">
+            <figure class="chart" data-chart="country">
+              <div class="chart-box"><canvas id="chart-country" role="img" aria-label="Predicted support for this design by country and outbreak situation"></canvas></div>
+              <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+                <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+                <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+                <div class="table-scroll"><table class="data" id="tbl-country"><caption>Predicted support (%) for this design</caption><thead><tr><th scope="col">Country</th><th scope="col">Mild or endemic</th><th scope="col">Severe outbreak</th></tr></thead><tbody></tbody></table></div>
+              </div></details>
+            </figure>
+          </div>
+        </details>
+
+        <details class="fold block" id="fold-class">
+          <summary>Support by preference group</summary>
+          <div class="fold-body">
+            <p class="block-intro">The model finds two groups of people. Overall support is the average of each group's support, weighted by the group's share of the population.</p>
+            <figure class="chart" data-chart="classes">
+              <div class="chart-box short"><canvas id="chart-classes" role="img" aria-label="Predicted support by preference group"></canvas></div>
+              <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+                <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+                <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+              </div></details>
+            </figure>
+            <div class="table-scroll"><table class="data" id="tbl-classes"><caption class="vis-hidden">Support by preference group</caption><thead><tr><th scope="col">Group</th><th scope="col">Share of people</th><th scope="col">Support in group</th><th scope="col">Contribution to overall</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </details>
+
+        <details class="fold block" id="fold-value-money">
+          <summary>Value for money</summary>
+          <div class="fold-body">
+            <p class="block-intro" id="vfm-empty">Enter costs under <em>Implementation costs</em> to see net benefit, the benefit to cost ratio and what drives it.</p>
+            <div id="vfm-body" hidden>
+              <figure class="chart" data-chart="bc">
+                <figcaption>Value of lives saved, cost and net benefit (<span class="cur">AUD</span>)</figcaption>
+                <div class="chart-box short"><canvas id="chart-bc" role="img" aria-label="Benefit, cost and net benefit"></canvas></div>
+                <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+                  <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+                  <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+                </div></details>
+              </figure>
+              <figure class="chart" data-chart="tornado">
+                <figcaption>Benefit to cost ratio when each input is 20% lower or higher</figcaption>
+                <div class="chart-box"><canvas id="chart-tornado" role="img" aria-label="Sensitivity of the benefit to cost ratio"></canvas></div>
+                <details class="chart-menu"><summary>Data and downloads</summary><div class="chart-menu-body">
+                  <button type="button" class="link-btn" data-act="png">Download image (PNG)</button>
+                  <button type="button" class="link-btn" data-act="csv">Download data (CSV)</button>
+                  <div class="table-scroll"><table class="data" id="tbl-tornado"><caption>Benefit to cost ratio at minus and plus 20% of each input</caption><thead><tr><th scope="col">Input</th><th scope="col">Ratio at minus 20%</th><th scope="col">Ratio at plus 20%</th></tr></thead><tbody></tbody></table></div>
+                </div></details>
+              </figure>
+              <p class="help" id="bcr-range"></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="fold block" id="fold-health">
+          <summary>Hospital and intensive care admissions</summary>
+          <div class="fold-body">
+            <dl class="figures small">
+              <div><dt>Hospital admissions avoided</dt><dd id="m-hosp">0</dd></div>
+              <div><dt>Intensive care admissions avoided</dt><dd id="m-icu">0</dd></div>
+            </dl>
+            <p class="help">Rough guide only. Uses 5.8 hospital admissions and 1.1 intensive care admissions per death, from early 2020 estimates for France (Salje et al., 2020). Vaccination and later variants changed these ratios. Not added to the money value.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- 3. Compare and export -->
+    <section class="band" id="compare" aria-labelledby="compare-h">
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="compare-h"><span class="step">3</span> Compare and export</h2>
+        </div>
+        <p class="compare-empty" id="compare-empty">No saved options yet. Use <strong>Save this option</strong> under the results. You can compare up to 4.</p>
+        <div id="compare-body" hidden>
+          <div class="table-scroll"><table class="data compare" id="compare-table"><caption class="vis-hidden">Saved options side by side. Differences are against the first option.</caption><thead></thead><tbody></tbody></table></div>
+          <p class="help">Differences in brackets are against the first option.</p>
+        </div>
+
+        <div class="export">
+          <div class="field">
+            <label for="brief-notes">Notes to include in the brief <span class="muted">(optional)</span></label>
+            <textarea id="brief-notes" rows="4"></textarea>
+            <p class="help">Text added from the Policy Assistant is marked as AI-generated in the brief.</p>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="export-docx">Download brief (Word)</button>
+            <button type="button" class="btn" id="export-pdf">Print or save brief as PDF</button>
+            <button type="button" class="btn" id="export-csv">Download data (CSV)</button>
+          </div>
+          <details class="fold">
+            <summary>Share and back up saved options</summary>
+            <div class="fold-body export-actions">
+              <button type="button" class="btn" id="share-all">Copy link to all saved options</button>
+              <button type="button" class="btn" id="export-json">Save options to a file</button>
+              <label class="btn file-btn">Load options from a file<input type="file" id="import-json" accept="application/json,.json" /></label>
+              <button type="button" class="btn btn-danger" id="clear-all">Delete all saved options</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="band band-soft" id="method" aria-labelledby="method-h">
+      <div class="wrap narrow">
+        <h2 id="method-h">How it works</h2>
+        <details class="fold">
+          <summary>Public support</summary>
+          <div class="fold-body">
+            <p>Adults in Australia, France and Italy chose between vaccine mandate designs and no mandate in a discrete choice experiment. A two-class latent class model was estimated for each country and outbreak situation. For a design, the tool works out the probability of choosing it over no mandate in each class, then averages the two using the class shares.</p>
+            <p>The result is support stated in a survey. It is not a forecast of vaccination, compliance or votes. The tool shows point estimates without confidence intervals.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary>Lives saved and their value</summary>
+          <div class="fold-body">
+            <p>Lives saved per 100,000 is scaled to the population covered. With the statistical life method, each death averted is valued at the value of a statistical life. With the life years method, each death averted is valued at the life years gained per death times the value of a life year.</p>
+            <p>Defaults: Australia uses the Office of Impact Analysis values (2026). France uses the Quinet (2013) values updated to 2018 euros by France Stratégie (2022). Italy has no official values, so the tool uses European averages (CE Delft, 2019 and 2020). Price years differ, so update the values if you need a common year.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary>Costs and the benefit to cost ratio</summary>
+          <div class="fold-body">
+            <p>Costs are your inputs for the whole period the mandate is in place. Net benefit is the value of lives saved minus cost. The benefit to cost ratio is the value of lives saved divided by cost. Above 1 means the value of lives saved is larger than the cost, under your assumptions. No discounting is applied, so keep the period short or enter values already discounted.</p>
+          </div>
+        </details>
+        <details class="fold">
+          <summary>What the tool does not do</summary>
+          <div class="fold-body">
+            <p>It does not link lives saved to the design: you set the lives saved assumption yourself. It does not judge whether a mandate is lawful, fair or right. Those questions need separate advice.</p>
+          </div>
+        </details>
+        <p><a href="methodology.html">Full method, formulas and sources</a></p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="band" id="about" aria-labelledby="about-h">
+      <div class="wrap narrow">
+        <h2 id="about-h">About</h2>
+        <p>eMANDEVAL Future turns the results of a multi-country discrete choice experiment on vaccine mandate design into a tool for policy makers and the public.</p>
+        <h3>How to cite</h3>
+        <p class="cite" id="cite-text"></p>
+        <h3>Privacy</h3>
+        <p>All calculations run in your browser. Your current design and saved options are kept in this browser only. Nothing is sent anywhere, except when you use the Policy Assistant: it sends your question and the current tool values to a Cloudflare Worker, which passes them to the Google Gemini service to write a reply. Do not enter personal information in the assistant.</p>
+        <h3>Accessibility</h3>
+        <p>The tool is designed to meet WCAG 2.2 level AA. It works with a keyboard and screen readers, every chart has a data table, and text size and contrast can be changed under Display. If something does not work for you, please tell us.</p>
+        <h3>Contact</h3>
+        <p>Dr Mesfin Genie, Newcastle Business School, The University of Newcastle, Australia. <a href="mailto:mesfin.genie@newcastle.edu.au">mesfin.genie@newcastle.edu.au</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>eMANDEVAL Future, version <span class="app-version"></span>, updated <span class="app-date"></span>. A decision aid based on stated preferences. It does not replace legal, ethical or political judgement.</p>
+      <p>&copy; <span id="footer-year">2026</span> Mesfin Genie</p>
+    </div>
+  </footer>
+
+  <!-- Mobile result bar -->
+  <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
+    <span>Support <strong id="mb-support">0%</strong></span>
+    <a href="#results" class="btn btn-small" tabindex="-1">See results</a>
+  </div>
+
+  <!-- Brief rendered for printing -->
+  <div id="print-brief" class="print-only" aria-hidden="true"></div>
+
+  <!-- Policy Assistant -->
+  <button class="assistant-fab" id="assistant-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="assistant-panel"><span class="fab-long">Policy </span>Assistant</button>
+  <div class="assistant-scrim" id="assistant-scrim"></div>
+  <aside class="assistant-panel" id="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" aria-describedby="assistant-intro" aria-hidden="true" inert>
+    <header class="assistant-head">
+      <h2 id="assistant-title">Policy Assistant</h2>
+      <div class="assistant-head-btns">
+        <button class="assistant-x" id="assistant-min" type="button" aria-label="Minimise the Policy Assistant" title="Minimise">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="assistant-x" id="assistant-close" type="button" aria-label="Close the Policy Assistant" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="assistant-badges" id="assistant-badges" aria-label="Assistant status">
+      <span class="abadge" id="badge-backend" data-state="checking"><span class="abadge-dot"></span><span class="abadge-text">Checking connection</span></span>
+      <span class="abadge" id="badge-current" data-state="on"><span class="abadge-dot"></span><span class="abadge-text">Using current result</span></span>
+      <span class="abadge" id="badge-saved" data-state="off"><span class="abadge-dot"></span><span class="abadge-text">No saved options</span></span>
+    </div>
+    <p class="assistant-intro" id="assistant-intro">Ask about the current result, the model or your saved options. Answers are written by an AI model and can be wrong. Check them before use.</p>
+    <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-label="Conversation with the Policy Assistant"></div>
+    <div class="assistant-toast" id="assistant-toast" role="status" aria-live="polite" hidden></div>
+    <div class="assistant-prompts" id="assistant-prompts">
+      <div class="assistant-quick" id="assistant-quick" role="group" aria-label="Suggested questions"></div>
+      <details class="assistant-more" id="assistant-more">
+        <summary>More suggestions</summary>
+        <div class="assistant-more-grid" id="assistant-more-grid" role="group" aria-label="More suggested questions"></div>
+      </details>
+    </div>
+    <form class="assistant-inputbar" id="assistant-form">
+      <label class="vis-hidden" for="assistant-input">Your question for the Policy Assistant</label>
+      <textarea id="assistant-input" rows="1" placeholder="Ask a question about this result"></textarea>
+      <button class="assistant-send" id="assistant-send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="assistant-stop" id="assistant-stop" type="button" aria-label="Stop" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+      </button>
+    </form>
+    <div class="assistant-foot">
+      <div class="assistant-foot-btns">
+        <button class="assistant-clear" id="assistant-clear" type="button">Clear chat</button>
+        <button class="assistant-clear" id="assistant-download" type="button">Download transcript</button>
+      </div>
+      <span class="assistant-count" id="assistant-count" aria-live="polite"></span>
+    </div>
+    <details class="assistant-about" id="assistant-about">
+      <summary>About the assistant</summary>
+      <div class="assistant-about-body">
+        <p>Your question and the current tool values are sent through a Cloudflare Worker to the Google Gemini service. Nothing is stored by the Worker. Do not enter personal, confidential or sensitive information.</p>
+        <p>The assistant is not fine-tuned. It uses the current tool values and fixed guidance about the study. Predicted support is support stated in a survey, not actual uptake or compliance. If the service is unavailable, the rest of the tool still works.</p>
+      </div>
+    </details>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <p class="vis-hidden" id="live-results" aria-live="polite"></p>
+
+  <script src="vendor/chart.umd.js?v=4.4.1"></script>
+  <script src="docx.js?v=5.0.0"></script>
+  <script src="app.js?v=5.0.0"></script>
+  <script src="assistant.js?v=5.0.0"></script>
+</body>
+</html>
