@@ -5,7 +5,7 @@
   <title>Method and sources: eMANDEVAL Future</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=5.0.0" />
+  <link rel="stylesheet" href="styles.css?v=5.1.0" />
   <style>
     .doc { padding-top: 28px; padding-bottom: 48px; }
     .doc h2 { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
@@ -21,19 +21,19 @@
 </head>
 <body>
   <a class="skip-link" href="#doc">Skip to main content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="./">
-        <span class="wordmark-name">eMANDEVAL Future</span>
-        <span class="wordmark-sub">Vaccine mandate decision aid</span>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="emblem" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true" focusable="false"><path d="M32 3l25 9v18c0 16-11 27-25 31C18 57 7 46 7 30V12z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><rect x="26" y="13" width="12" height="5" rx="1" fill="#FFBF47"/><path d="M28 18v3M36 18v3" stroke="#FFFFFF" stroke-width="2"/><rect x="23.5" y="21" width="17" height="26" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.5"/><rect x="26.5" y="33" width="11" height="11" fill="#FFFFFF"/><path d="M15 52h34" stroke="#FFBF47" stroke-width="2.5"/><circle cx="38" cy="52" r="3.2" fill="#FFBF47"/></svg>
+        <span class="brand-text"><span class="brand-name">eMANDEVAL Future</span><span class="brand-sub">Method, formulas and sources</span></span>
       </a>
-      <nav class="header-nav" aria-label="Page"><a href="./">Back to the tool</a></nav>
+      <a class="btn btn-onDark" href="./">Back to the decision aid</a>
     </div>
   </header>
 
   <main id="doc" class="wrap narrow doc" tabindex="-1">
     <h1>Method, formulas and sources</h1>
-    <p>Version 5.0.0, 7 December 2026. This page sets out every calculation in the tool and the source of every default value.</p>
+    <p>Version 5.1.0, 7 December 2026. This page sets out every calculation in the tool and the source of every default value.</p>
     <ol class="toc">
       <li><a href="#support">Predicted public support</a></li>
       <li><a href="#coef">Model estimates</a></li>
@@ -41,6 +41,7 @@
       <li><a href="#benefits">Lives saved and their value</a></li>
       <li><a href="#defaults">Default values and sources</a></li>
       <li><a href="#costs">Costs and value for money</a></li>
+      <li><a href="#costdefaults">Indicative cost sources</a></li>
       <li><a href="#health">Hospital and intensive care admissions</a></li>
       <li><a href="#limits">Limitations</a></li>
       <li><a href="#assistant">Policy Assistant</a></li>
@@ -109,11 +110,34 @@
     <p>All defaults can be changed in the tool under <em>Population and valuation</em>. If you compare countries in a common price year, update the values first.</p>
 
     <h2 id="costs">6. Costs and value for money</h2>
-    <p class="formula">Total cost = digital systems + public information + enforcement + monitoring and compensation + administration + other<br>
+    <p class="formula">Total cost = digital certificate systems + public information + employer policy set-up + checking and record keeping + paid time off for vaccination + vaccine injury compensation + other<br>
     Net benefit = value of lives saved &minus; total cost<br>
-    Benefit to cost ratio = value of lives saved / total cost</p>
-    <p>Costs are entered by the user as totals for the period the mandate is in place, in the country's currency. The tool has no default costs: we found no published estimates of these cost items for these mandate designs in Australia, France or Italy. Earlier versions offered typical costs that had no stated source; they were removed in version 5.0.0. No discounting is applied.</p>
-    <p>The sensitivity chart recalculates the ratio with each input 20% lower and 20% higher, one at a time. The ratio is also reported at 10 and 40 lives saved per 100,000, the ends of the survey range.</p>
+    Benefit to cost ratio = value of lives saved / total cost<br>
+    Break-even lives saved per 100,000 = total cost / (people covered / 100,000 &times; value per death averted)</p>
+    <p>Costs are entered by the user, or filled with indicative values (section 6a), as totals for the people covered over the period the mandate is in place, in the country's currency. No discounting is applied. The sensitivity chart recalculates the ratio with each input 20% lower and 20% higher, one at a time.</p>
+
+    <h2 id="costdefaults">6a. Indicative cost sources</h2>
+    <p>Each indicative item is a cost per person multiplied by the people covered. Items paid nationally (digital systems, public information, compensation) are national COVID-19 spending divided by the 2021 population: 25,688,000 for Australia (ABS, rebased June 2021), 67,407,000 for France (INSEE, 1 January 2021) and 59,236,213 for Italy (ISTAT, 1 January 2021). Employer items use the United States Occupational Safety and Health Administration (OSHA) estimate for its 2021 COVID-19 vaccination and testing standard: USD 149 million for setting up a vaccination policy, USD 313 million for vaccination status records and USD 1,911 million for paid time to be vaccinated and recover, for about 84 million covered workers over six months. Testing costs are excluded because a mandate does not offer a testing alternative. US dollars are converted at the Australian Taxation Office 2021 calendar-year averages of USD 0.7514 and EUR 0.6351 per Australian dollar. Vaccine purchase and administration are not included, because they are incurred with or without a mandate.</p>
+    <div class="table-scroll"><table class="data">
+      <caption>Indicative cost per person covered</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Australia (AUD)</th><th scope="col">France (EUR)</th><th scope="col">Italy (EUR)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Digital certificate systems</th><td>0.74</td><td>0.22</td><td>0.03</td></tr>
+        <tr><th scope="row">Public information</th><td>1.21</td><td>0.77</td><td>0.77</td></tr>
+        <tr><th scope="row">Employer policy set-up</th><td>2.36</td><td>1.50</td><td>1.50</td></tr>
+        <tr><th scope="row">Checking and record keeping</th><td>4.96</td><td>3.15</td><td>3.15</td></tr>
+        <tr><th scope="row">Paid time off for vaccination</th><td>30.28</td><td>19.23</td><td>19.23</td></tr>
+        <tr><th scope="row">Vaccine injury compensation</th><td>1.25</td><td>0.11</td><td>2.53</td></tr>
+        <tr class="total"><th scope="row">Total</th><td>40.79</td><td>24.98</td><td>27.21</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Digital certificate systems.</strong> Australia: AUD 19 million contract to upgrade the Australian Immunisation Register, which issues COVID-19 digital certificates (InnovationAus, 2021). France: EUR 15 million reported for the TousAntiCovid application, development and hosting (Acteurs publics, undated). Italy: EUR 1.83 million authorised for 2022 operation of the national Green Pass platform (Decree-Law 77/2021, article 42); build costs are not included.</li>
+      <li><strong>Public information.</strong> Australia: AUD 31 million Australian Government COVID-19 vaccine information campaign (Department of Health, 2021). No comparable French or Italian figure was found, so the Australian amount per person is converted to euros.</li>
+      <li><strong>Vaccine injury compensation.</strong> Australia: more than AUD 32 million paid by the COVID-19 Vaccine Claims Scheme by September 2024 (SBS News, 2024). France: 72 claims accepted by ONIAM by June 2023 (Le Quotidien du M&eacute;decin, 2023) times ONIAM's 2022 average award of EUR 105,880. Italy: EUR 150 million fund for COVID-19 vaccine injury compensation in Decree-Law 4/2022 (Sostegni-ter).</li>
+      <li><strong>Employer items.</strong> OSHA (2021), as above. These are US estimates transferred without adjustment for wages or labour law.</li>
+    </ul>
+    <p>The indicative values are a starting point for discussion. Fixed national costs do not grow in proportion to the people covered, and the employer items come from a different labour market. Users should replace them with local figures where available.</p>
 
     <h2 id="health">7. Hospital and intensive care admissions</h2>
     <p>Salje et al. (2020) estimated that 2.9% of people infected in France in early 2020 were hospitalised, 0.5% died, and 19.0% of hospitalised patients entered intensive care. This gives 2.9 / 0.5 = 5.8 hospital admissions and 5.8 &times; 0.190 = 1.1 intensive care admissions per death. The tool multiplies lives saved by these ratios. They describe the first wave, before vaccination and later variants, so they are a rough guide only. They are not added to the money value, to avoid double counting.</p>
@@ -131,25 +155,37 @@
     <p>The Policy Assistant is optional. When used, it sends the question and the current tool values to a Cloudflare Worker, which calls the Google Gemini API and returns the reply. The Worker holds the API key and does not store questions or answers. The model is not fine-tuned; it receives fixed guidance about the study and the live tool values with each question. Its answers are AI-generated and must be checked. Text added from the assistant to the brief is labelled as AI-generated.</p>
 
     <h2 id="versions">10. Version history</h2>
-    <p><strong>5.0.0 (7 December 2026).</strong> New layout with live results and collapsible sections. New outputs: what drives support, trade-offs in lives saved, ranking of all 18 designs, support across lives saved, the same design in each country. Comparison of up to four options with differences, share links for all saved options, save and load options as a file, Word and PDF briefs written by the tool. Corrected the life years valuation (now life years per death times the value of a life year). Removed the time period input, which changed costs but not benefits. Replaced unsourced valuation defaults with sourced ones, replaced hospital and intensive care ratios with sourced ones, removed working days and typical costs, which had no source. Lives saved limited to the survey range unless extrapolation is switched on. Fonts and the chart library are served with the tool. Removed the buttons that sent report prompts to outside AI services.</p>
+    <p><strong>5.1.0 (7 December 2026).</strong> Redesigned with tabs for overview, design and results, comparison, method and about. Results now update when Update results is selected, with an option for automatic updates; each update lists what changed. Indicative implementation costs with sources were added, with seven cost items. New outputs: lives saved needed to reach 50% to 80% support, break-even lives saved, costs by item and a comparison chart. Charts download at 1600 by 1000 pixels with title and source. Back to top control added.</p>
+    <p><strong>5.0.0 (7 December 2026).</strong> New layout with live results and collapsible sections. New outputs: what drives support, trade-offs in lives saved, ranking of all 18 designs, support across lives saved, the same design in each country. Comparison of up to four options with differences, share links for all saved options, save and load options as a file, Word and PDF briefs written by the tool. Corrected the life years valuation (now life years per death times the value of a life year). Removed the time period input, which changed costs but not benefits. Replaced unsourced valuation defaults with sourced ones, replaced hospital and intensive care ratios with sourced ones, and removed working days and the unsourced typical costs. Lives saved limited to the survey range unless extrapolation is switched on. Fonts and the chart library are served with the tool. Removed the buttons that sent report prompts to outside AI services.</p>
     <p><strong>4.4.</strong> Two-class latent class support model and the Policy Assistant.</p>
 
     <h2 id="refs">References</h2>
     <ol class="refs">
+      <li>Acteurs publics (undated). 15 millions d'euros. Report of evidence to the Senate inquiry on consulting firms about the cost of TousAntiCovid. <a href="https://acteurspublics.fr/articles/15-millions-deuros/">Link</a></li>
+      <li>Australian Taxation Office (2022). Foreign exchange rates, calendar year ending 31 December 2021. <a href="https://www.ato.gov.au/tax-rates-and-codes/foreign-exchange-rates-annual-2021-calendar-year">Link</a></li>
+      <li>Centre for Population (2022). Rebasing of Australia's population estimates using the 2021 Census. <a href="https://population.gov.au/data-and-forecasts/key-data-releases/rebasing-australias-population-estimates-using-2021-census">Link</a></li>
       <li>CE Delft (2020). <em>Health costs of air pollution in European cities and the linkage with transport</em>. Delft: CE Delft, for the European Public Health Alliance. <a href="https://epha.org/wp-content/uploads/2020/10/final-health-costs-of-air-pollution-in-european-cities-and-the-linkage-with-transport.pdf">Link</a></li>
+      <li>Department of Health (2021). Find out when it's your turn with new advertisements to inform Australians about the COVID-19 vaccination rollout. Media release. <a href="https://www.health.gov.au/ministers/the-hon-greg-hunt-mp/media/find-out-when-its-your-turn-with-new-advertisements-to-inform-australians-about-the-covid-19-vaccination-rollout?language=en">Link</a></li>
       <li>France Strat&eacute;gie (2022). <em>&Eacute;valuation socio-&eacute;conomique des effets sant&eacute; des projets d'investissement public</em>, synth&egrave;se du rapport, mars 2022. Paris: France Strat&eacute;gie. <a href="https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2022-synthese-rapport_sante-mars_2.pdf">Link</a></li>
+      <li>InnovationAus (2021). Govt launches COVID-19 vaccine digital certificates. <a href="https://www.innovationaus.com/?p=18987">Link</a></li>
+      <li>INSEE (2021). Bilan d&eacute;mographique 2020. Insee Premi&egrave;re 1846. <a href="https://www.insee.fr/fr/statistiques/5347620">Link</a></li>
+      <li>ISTAT (2022). Dinamica demografica, anno 2021. <a href="https://www.istat.it/it/files//2022/03/Dinamica-demografica-2021.pdf">Link</a></li>
+      <li>Le Quotidien du M&eacute;decin (2023). Covid: 72 personnes ont &eacute;t&eacute; indemnis&eacute;es pour des complications apr&egrave;s une vaccination. 12 July 2023.</li>
+      <li>Occupational Safety and Health Administration (2021). COVID-19 Vaccination and Testing; Emergency Temporary Standard. Federal Register 86(212), 61402. Cost figures as summarised by the American Action Forum (2021). <a href="https://www.americanactionforum.org/insight/the-costs-of-the-biden-administrations-covid-19-mandate-rules/">Link</a></li>
       <li>OECD (2012). <em>Mortality Risk Valuation in Environment, Health and Transport Policies</em>. Paris: OECD Publishing.</li>
+      <li>ONIAM (2023). Rapport d'activit&eacute; 2022. <a href="https://www.oniam.fr/medias/uploads/RA/ONIAM-RAPPORT_ACTIVITE_2022.pdf">Link</a></li>
       <li>Office of Impact Analysis (2026). <em>Value of statistical life</em>. Guidance note, January 2026. Canberra: Department of the Prime Minister and Cabinet. <a href="https://oia.pmc.gov.au/resources/guidance-assessing-impacts/value-statistical-life">Link</a></li>
       <li>Pifarr&eacute; i Arolas, H., Acosta, E., L&oacute;pez-Casasnovas, G., Lo, A., Nicodemo, C., Riffe, T. and Myrskyl&auml;, M. (2021). Years of life lost to COVID-19 in 81 countries. <em>Scientific Reports</em>, 11, 3504. <a href="https://doi.org/10.1038/s41598-021-83040-3">doi:10.1038/s41598-021-83040-3</a></li>
       <li>Quinet, E. (2013). <em>L'&eacute;valuation socio-&eacute;conomique des investissements publics</em>. Paris: Commissariat g&eacute;n&eacute;ral &agrave; la strat&eacute;gie et &agrave; la prospective.</li>
       <li>Salje, H., Tran Kiem, C., Lefrancq, N., Courtejoie, N., Bosetti, P., Paireau, J., et al. (2020). Estimating the burden of SARS-CoV-2 in France. <em>Science</em>, 369(6500), 208-211. <a href="https://doi.org/10.1126/science.abc3517">doi:10.1126/science.abc3517</a></li>
+      <li>SBS News (2024). Australia's COVID vaccine compensation scheme is closing. Here's how much it has paid out. <a href="https://www.sbs.com.au/news/article/australias-covid-vaccine-compensation-scheme-is-closing-heres-how-much-it-has-paid-out/vmsag6lb7">Link</a></li>
       <li>van Essen, H., van Wijngaarden, L., Schroten, A., Sutter, D., Bieler, C., et al. (2019). <em>Handbook on the external costs of transport, version 2019</em>. Brussels: European Commission, Directorate-General for Mobility and Transport. <a href="https://cedelft.eu/publications/handbook-on-the-external-costs-of-transport-version-2019/">Link</a></li>
     </ol>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>eMANDEVAL Future, version 5.0.0. Contact: <a href="mailto:mesfin.genie@newcastle.edu.au">mesfin.genie@newcastle.edu.au</a></p>
+      <p class="on-dark">eMANDEVAL Future, version 5.1.0. Contact: <a href="mailto:mesfin.genie@newcastle.edu.au">mesfin.genie@newcastle.edu.au</a></p>
       <p>&copy; 2026 Mesfin Genie</p>
     </div>
   </footer>

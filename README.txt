@@ -1,4 +1,4 @@
-eMANDEVAL Future, version 5.0.0 (7 December 2026)
+eMANDEVAL Future, version 5.1.0 (7 December 2026)
 Vaccine mandate decision aid for Australia, France and Italy.
 Developed by Mesfin Genie, Newcastle Business School, The University of Newcastle.
 
@@ -12,7 +12,7 @@ app.js             Calculations and interface
 docx.js            Writes the Word brief in the browser (no library)
 assistant.js       Policy Assistant (front end)
 vendor/            Chart.js 4.4.1 (MIT licence)
-fonts/             Source Sans 3 (SIL Open Font Licence)
+fonts/             Public Sans (SIL Open Font Licence)
 worker/            Policy Assistant back end (Cloudflare Worker)
 README.txt         This file
 
@@ -25,8 +25,8 @@ the Policy Assistant when a user opens it.
 DEPLOYING
 ----------------------------------------------------------------------
 GitHub Pages: upload everything except worker/ to the folder
-eMANDEVAL-DecisionAid-V19 in the DrGenie.github.io repository. The tool
-will be at https://mesfingenie.com/eMANDEVAL-DecisionAid-V19/
+eMANDEVA-DecisionAid-V19 in the DrGenie.github.io repository, replacing
+the files there. The tool is at https://mesfingenie.com/eMANDEVA-DecisionAid-V19/
 
 University website: give the web team the same files. Two options:
   1. Host the folder as is.
@@ -47,6 +47,24 @@ shows a connection message and the rest of the tool works normally.
 Version 5.0.0 also updated the Worker's guidance text (valuation methods
 and the new featureChanges values). Run "wrangler deploy" once to use it.
 The assistant works with the old Worker, but the new guidance is better.
+
+----------------------------------------------------------------------
+WHAT CHANGED IN 5.1.0
+----------------------------------------------------------------------
+- Government-style design: Public Sans type, navy and gold palette,
+  vaccine policy emblem, square controls and a strong focus outline.
+- Tabs: Overview, Design and results, Compare options, Method and
+  sources, About. Result views are sub-tabs.
+- Changes are applied with Update results (or automatically, under
+  Advanced). Each update shows a notice listing what changed and how
+  support moved. Undo changes returns to the last applied design.
+- Indicative implementation costs with documented sources, in seven
+  items. See methodology.html, section 6a.
+- New outputs: lives saved needed for 50 to 80 percent support,
+  break-even lives saved, costs by item, chart of saved options.
+- Charts download as 1600 by 1000 pixel PNG files with title, design
+  and source printed on the image.
+- Back to top button and footer link.
 
 ----------------------------------------------------------------------
 WHAT CHANGED IN 5.0.0

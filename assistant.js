@@ -1,7 +1,7 @@
 'use strict';
 
 /* =======================================================================
-   eMANDEVAL Future - AI Policy Assistant (frontend), version 5.0.0
+   eMANDEVAL Future - AI Policy Assistant (frontend), version 5.1.0
    -----------------------------------------------------------------------
    A real LLM-powered assistant. The browser NEVER talks to Gemini directly
    and NEVER holds an API key. It calls only your Cloudflare Worker, which
@@ -430,7 +430,7 @@ function localFallbackFor(actionType) {
   return null;
 }
 
-const ASSISTANT_OFFLINE_MSG = 'The AI Policy Assistant is temporarily unavailable, likely because the free tier quota has been reached or the backend is offline. The decision aid calculations are still available. Please try again later. You can still export a brief under Compare and export.';
+const ASSISTANT_OFFLINE_MSG = 'The AI Policy Assistant is temporarily unavailable, likely because the free tier quota has been reached or the backend is offline. The decision aid calculations are still available. Please try again later. A brief can still be downloaded under Compare options.';
 
 /* =======================================================================
    UI
@@ -592,7 +592,7 @@ function addToReport(text, btn) {
   ta.dispatchEvent(new Event('input', { bubbles: true }));
   showPanelToast('Added to the brief notes, marked as AI-generated.');
   markDone(btn, 'Added');
-  toastSafe('Added to the brief notes under Compare and export.');
+  toastSafe('Added to the brief notes under Compare options.');
 }
 
 /* Use the app toast if present. Used in addition to the in panel toast so the
